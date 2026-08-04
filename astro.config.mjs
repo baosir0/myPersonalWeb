@@ -7,7 +7,6 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	// 占位域名，部署到 Cloudflare Pages / GitHub Pages 后更新
-	site: 'https://baosir.github.io',
+	site: 'https://mypersonalweb-5ar.pages.dev',
 	integrations: [mdx(), sitemap(), pagefind()],
 });
