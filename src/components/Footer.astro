@@ -1,0 +1,43 @@
+---
+import { AUTHOR, GITHUB_URL, RSS_URL } from '../consts';
+
+const today = new Date();
+---
+<footer data-pagefind-ignore>
+	<p>&copy; {today.getFullYear()} {AUTHOR}. All rights reserved.</p>
+	<div class="links">
+		<a href={RSS_URL}>RSS</a>
+		<span class="sep">·</span>
+		<a href={GITHUB_URL} target="_blank" rel="noopener">GitHub</a>
+	</div>
+</footer>
+
+<style>
+	footer {
+		margin-top: 4em;
+		padding: 3em 1em 4em 1em;
+		border-top: 1px solid var(--border);
+		color: var(--muted);
+		text-align: center;
+		font-size: 0.9em;
+		font-family: var(--font-sans);
+	}
+	footer p {
+		margin: 0 0 0.8em 0;
+	}
+	.links {
+		display: flex;
+		justify-content: center;
+		gap: 0.6em;
+	}
+	.sep {
+		color: var(--border);
+	}
+	.links a {
+		color: var(--muted);
+	}
+	.links a:hover {
+		color: var(--accent);
+		text-decoration: none;
+	}
+</style>

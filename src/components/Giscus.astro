@@ -1,0 +1,61 @@
+---
+import { GISCUS } from '../consts';
+
+const enabled = Boolean(GISCUS.repo);
+---
+{
+	enabled && (
+		<section class="giscus-wrap" data-pagefind-ignore aria-label="评论">
+			<h2>评论</h2>
+			<div class="giscus"></div>
+			<script
+				is:inline
+				src="https://giscus.app/client.js"
+				data-repo={GISCUS.repo}
+				data-repo-id={GISCUS.repoId}
+				data-category={GISCUS.category}
+				data-category-id={GISCUS.categoryId}
+				data-mapping="pathname"
+				data-strict="0"
+				data-reactions-enabled="1"
+				data-emit-metadata="0"
+				data-input-position="top"
+				data-theme="light"
+				data-lang="zh-CN"
+				data-loading="lazy"
+				async
+			></script>
+			<script is:inline>
+				// 跟随站点主题切换 giscus iframe 主题
+				const syncTheme = () => {
+					const theme =
+						document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+					const iframe = document.querySelector('iframe.giscus-frame');
+					if (iframe) {
+						iframe.contentWindow.postMessage(
+							{ giscus: { setConfig: { theme } } },
+							'https://giscus.app'
+						);
+					}
+				};
+				new MutationObserver(syncTheme).observe(document.documentElement, {
+					attributes: true,
+					attributeFilter: ['data-theme'],
+				});
+			</script>
+		</section>
+	)
+}
+
+<style>
+	.giscus-wrap {
+		margin-top: 3em;
+		padding-top: 2em;
+		border-top: 1px solid var(--border);
+	}
+	.giscus-wrap h2 {
+		font-size: 1.2em;
+		border-bottom: none;
+		padding-bottom: 0;
+	}
+</style>

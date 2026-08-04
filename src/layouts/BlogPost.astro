@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Giscus from '../components/Giscus.astro';
+import Header from '../components/Header.astro';
+import Toc from '../components/Toc.astro';
+import { AUTHOR, SITE_TITLE, SITE_URL } from '../consts';
+
+type Props = CollectionEntry<'blog'>['data'] & {
+	headings: { depth: number; slug: string; text: string }[];
+	readingTime: number;
+};
+
+const { title, description, pubDate, updatedDate, heroImage, tags, headings, readingTime } =
+	Astro.props;
+const postUrl = SITE_URL + Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={title} description={description} image={heroImage} />
+		<!-- 文章级结构化数据 -->
+		<script type="application/ld+json" is:inline>
+			{
+				"@context": "https://schema.org",
+				"@type": "BlogPosting",
+				"headline": "{title}",
+				"description": "{description}",
+				"datePublished": "{pubDate.toISOString()}",
+				"author": {
+					"@type": "Person",
+					"name": "{AUTHOR}"
+				},
+				"publisher": {
+					"@type": "Organization",
+					"name": "{SITE_TITLE}"
+				},
+				"mainEntityOfPage": "{postUrl}"
+			}
+		</script>
+	</head>
+
+	<body>
+		<Header />
+		<main class="post-main">
+			<article data-pagefind-body>
+				<header class="post-header">
+					{
+						tags.length > 0 && (
+							<p class="post-tags">
+								{tags.map((tag) => (
+									<span class="tag">#{tag}</span>
+								))}
+							</p>
+						)
+					}
+					<h1 class="post-title">{title}</h1>
+					<p class="post-meta">
+						<FormattedDate date={pubDate} />
+						<span class="dot">·</span>
+						<span>阅读约 {readingTime} 分钟</span>
+						{
+							updatedDate && (
+								<>
+									<span class="dot">·</span>
+									<span>更新于 <FormattedDate date={updatedDate} /></span>
+								</>
+							)
+						}
+					</p>
+					{
+						heroImage && (
+							<Image
+								class="hero-image"
+								width={1020}
+								height={510}
+								src={heroImage}
+								alt=""
+							/>
+						)
+					}
+				</header>
+				<Toc headings={headings} />
+				<div class="post-content">
+					<slot />
+				</div>
+			</article>
+			<Giscus />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.post-main {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 3em 1.2em;
+	}
+	.post-header {
+		margin-bottom: 2em;
+	}
+	.post-tags {
+		margin: 0 0 0.8em 0;
+		font-family: var(--font-sans);
+		font-size: 0.85em;
+	}
+	.tag {
+		margin-right: 0.6em;
+		color: var(--accent);
+	}
+	.post-title {
+		margin: 0 0 0.6em 0;
+		font-size: 1.9em;
+		line-height: 1.35;
+	}
+	.post-meta {
+		margin: 0;
+		font-family: var(--font-sans);
+		font-size: 0.9em;
+		color: var(--muted);
+	}
+	.dot {
+		margin: 0 0.5em;
+		color: var(--border);
+	}
+	.hero-image {
+		margin-top: 1.5em;
+		border-radius: 8px;
+	}
+	.post-content {
+		font-size: 1.05em;
+	}
+	@media (max-width: 720px) {
+		.post-main {
+			padding: 2em 1em;
+		}
+		.post-title {
+			font-size: 1.6em;
+		}
+	}
+</style>

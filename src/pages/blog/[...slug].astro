@@ -1,0 +1,34 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { readFile } from 'node:fs/promises';
+import BlogPost from '../../layouts/BlogPost.astro';
+import { readingTimeInMinutes } from '../../utils/readingTime';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog', ({ data }) => !data.draft);
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: post,
+	}));
+}
+type Props = CollectionEntry<'blog'>;
+
+const post = Astro.props;
+const { Content, headings } = await render(post);
+
+// 读取源文件统计字数（估算阅读时间），读取失败时用默认值
+let readingTime = 1;
+try {
+	const source = await readFile(
+		new URL(`../../content/blog/${post.id}`, import.meta.url),
+		'utf-8',
+	);
+	readingTime = readingTimeInMinutes(source.replace(/^---[\s\S]*?---\s*/, ''));
+} catch {
+	// ignore
+}
+---
+
+<BlogPost {...post.data} headings={headings} readingTime={readingTime}>
+	<Content />
+</BlogPost>

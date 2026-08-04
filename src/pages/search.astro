@@ -1,0 +1,48 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title="搜索" description={SITE_DESCRIPTION} />
+		{/* Pagefind 的 UI 资源只在构建时生成；dev 模式下搜索框不可用属正常现象 */}
+		<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+	</head>
+	<body>
+		<Header />
+		<main class="search-main">
+			<h1 class="page-title">搜索文章</h1>
+			<p class="hint">支持中文检索。多个关键词用空格分隔；精确短语用双引号。</p>
+			<div id="search"></div>
+		</main>
+		<Footer />
+		<script is:inline src="/pagefind/pagefind-ui.js" onload="new PagefindUI({ element: '#search', showSubResults: true, showImages: false, translations: { placeholder: '搜索文章…', zero_results: '没有找到结果', search: '搜索' } })"></script>
+	</body>
+</html>
+
+<style>
+	.search-main {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 3.5em 1.2em;
+	}
+	.page-title {
+		margin: 0 0 0.3em 0;
+		font-size: 1.6em;
+	}
+	.hint {
+		margin: 0 0 1.5em 0;
+		color: var(--muted);
+		font-family: var(--font-sans);
+		font-size: 0.9em;
+	}
+	@media (max-width: 720px) {
+		.search-main {
+			padding: 2.5em 1em;
+		}
+	}
+</style>

@@ -1,0 +1,59 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PostList from '../components/PostList.astro';
+import { getCollection } from 'astro:content';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main class="home-main">
+			<section class="intro" data-pagefind-ignore>
+				<h1 class="intro-title">{SITE_TITLE}</h1>
+				<p class="intro-sub">{SITE_DESCRIPTION}</p>
+			</section>
+			<PostList posts={posts} />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.home-main {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 3.5em 1.2em;
+	}
+	.intro {
+		margin-bottom: 3em;
+	}
+	.intro-title {
+		margin: 0 0 0.4em 0;
+		font-size: 2.2em;
+	}
+	.intro-sub {
+		margin: 0;
+		color: var(--muted);
+		font-family: var(--font-sans);
+		font-size: 1em;
+	}
+	@media (max-width: 720px) {
+		.home-main {
+			padding: 2.5em 1em;
+		}
+		.intro-title {
+			font-size: 1.8em;
+		}
+	}
+</style>
