@@ -5,7 +5,7 @@ export const SITE_TITLE = "Baosir's Blog";
 export const SITE_DESCRIPTION = '技术笔记与学习记录：我的技术博客';
 export const SITE_URL = 'https://baosir.github.io'; // 占位域名，部署后改
 export const AUTHOR = 'Baosir';
-export const GITHUB_URL = 'https://github.com/baosir';
+export const GITHUB_URL = 'https://github.com/baosir0';
 export const RSS_URL = '/rss.xml';
 
 // giscus 评论（留空则不渲染）。部署后按 README 中的指引填写：
