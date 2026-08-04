@@ -1,63 +1,59 @@
-# Astro Starter Kit: Blog
+# Baosir's Blog
+
+个人技术博客，基于 Astro 7。发布流程：写 Markdown → `git push` → 自动构建部署。
+
+## 写文章（每周更新的流程）
+
+1. 在 `src/content/blog/` 新建 `*.md` 文件（文件名即 URL，如 `my-post.md` → `/blog/my-post/`）
+2. frontmatter 格式（示例见 `src/content/blog/writing-guide.md`）：
+
+   ```yaml
+   ---
+   title: 文章标题
+   description: 一句话摘要
+   pubDate: 2026-08-05
+   tags: ["标签"]
+   draft: false # true = 草稿，不发布
+   ---
+   ```
+
+3. 本地预览：`npm run dev`（http://localhost:4321）
+4. 发布：`git add . && git commit -m "..." && git push`，等几分钟自动上线
+
+## 本地开发
 
 ```sh
-npm create astro@latest -- --template blog
+npm run dev      # 开发服务器
+npm run build    # 构建（含 Pagefind 中文搜索索引 + sitemap + RSS）
+npm run preview  # 预览构建产物
+npx astro check  # 类型检查
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 站点配置
 
-Features:
+所有站点元信息集中在 `src/consts.ts`：站点名、描述、域名、作者、giscus、GitHub 链接。
+改域名还要同步改 `astro.config.mjs` 里的 `site`。
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+## 部署
 
-## 🚀 Project Structure
+Cloudflare Pages（免费）：
 
-Inside of your Astro project, you'll see the following folders and files:
+1. 把本仓库推到 GitHub
+2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git
+3. 构建配置：框架预设选 None；构建命令 `npm run build`；输出目录 `dist`
+4. 构建环境变量加 `NODE_VERSION=22`
+5. 之后每次 push 自动构建
 
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
+## 启用评论（giscus）
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+1. GitHub 仓库设为公开
+2. 仓库 Settings → General → 勾选 Discussions 并创建分类（如 General）
+3. 浏览器打开 [giscus.app](https://giscus.app)，按步骤获取 `repo / repoId / category / categoryId`
+4. 填入 `src/consts.ts` 的 `GISCUS` 对象，push 后评论即生效
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## 技术栈
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+- [Astro 7](https://astro.build)（静态站点，零 JS 默认）
+- Pagefind 全文搜索（中文分词，构建时生成索引）
+- giscus 评论（GitHub Discussions 驱动）
+- 自定义简约白主题，支持暗色模式（跟随系统 + 手动切换，无闪烁）
