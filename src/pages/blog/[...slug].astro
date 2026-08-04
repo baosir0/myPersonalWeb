@@ -1,6 +1,5 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
-import { readFile } from 'node:fs/promises';
 import BlogPost from '../../layouts/BlogPost.astro';
 import { readingTimeInMinutes } from '../../utils/readingTime';
 
@@ -16,14 +15,20 @@ type Props = CollectionEntry<'blog'>;
 const post = Astro.props;
 const { Content, headings } = await render(post);
 
-// 读取源文件统计字数（估算阅读时间），读取失败时用默认值
+// 用 Vite 的 import.meta.glob 读取文章源码（构建期打包成字符串，不依赖 node:fs，
+// 纯静态部署和 Cloudflare Workers 环境下都能工作）
+const sources = import.meta.glob('../../content/blog/**/*.{md,mdx}', {
+	query: '?raw',
+	import: 'default',
+});
+
 let readingTime = 1;
 try {
-	const source = await readFile(
-		new URL(`../../content/blog/${post.id}`, import.meta.url),
-		'utf-8',
-	);
-	readingTime = readingTimeInMinutes(source.replace(/^---[\s\S]*?---\s*/, ''));
+	const load = sources[`../../content/blog/${post.id}`];
+	if (load) {
+		const source = (await load()) as string;
+		readingTime = readingTimeInMinutes(source.replace(/^---[\s\S]*?---\s*/, ''));
+	}
 } catch {
 	// ignore
 }
