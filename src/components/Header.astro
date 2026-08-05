@@ -6,6 +6,19 @@ import ThemeToggle from './ThemeToggle.astro';
 <header>
 	<nav>
 		<h2 class="site-title">
+			<svg class="title-leaf" viewBox="0 0 100 100" aria-hidden="true" width="20" height="20">
+				<path
+					fill="var(--maple)"
+					d="M62 38 Q50 8 38 38 Q6 36 32 58 Q22 92 50 74 Q78 92 68 58 Q94 36 62 38 Z"
+				/>
+				<path
+					fill="none"
+					stroke="var(--maple-deep)"
+					stroke-width="4"
+					stroke-linecap="round"
+					d="M50 74 L50 97"
+				/>
+			</svg>
 			<a href="/">{SITE_TITLE}</a>
 		</h2>
 		<div class="internal-links">
@@ -33,7 +46,8 @@ import ThemeToggle from './ThemeToggle.astro';
 		position: sticky;
 		top: 0;
 		z-index: 10;
-		background: var(--bg);
+		/* 半透明背景，让右上角的红枫装饰能透过毛玻璃隐约可见 */
+		background: color-mix(in srgb, var(--bg) 85%, transparent);
 		border-bottom: 1px solid var(--border);
 		backdrop-filter: blur(8px);
 	}
@@ -51,6 +65,12 @@ import ThemeToggle from './ThemeToggle.astro';
 		font-size: 1.05em;
 		font-family: var(--font-sans);
 		white-space: nowrap;
+		display: flex;
+		align-items: center;
+	}
+	.title-leaf {
+		flex-shrink: 0;
+		margin-right: 0.45em;
 	}
 	.site-title a {
 		color: var(--text);

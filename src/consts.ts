@@ -1,10 +1,10 @@
 // 站点全局配置 —— 改名、换域名、改 giscus 都只改这个文件。
 // 品牌名暂为占位，之后改 SITE_TITLE 即可（页面、SEO、RSS 全部引用这里）。
 
-export const SITE_TITLE = "Baosir's Blog";
+export const SITE_TITLE = "红秋的博客";
 export const SITE_DESCRIPTION = '随笔巧思与学习笔记';
 export const SITE_URL = 'https://mypersonalweb-5ar.pages.dev';
-export const AUTHOR = 'Baosir';
+export const AUTHOR = '红秋';
 export const GITHUB_URL = 'https://github.com/baosir0';
 export const RSS_URL = '/rss.xml';
 

@@ -15,23 +15,8 @@ type Props = CollectionEntry<'blog'>;
 const post = Astro.props;
 const { Content, headings } = await render(post);
 
-// 用 Vite 的 import.meta.glob 读取文章源码（构建期打包成字符串，不依赖 node:fs，
-// 纯静态部署和 Cloudflare Workers 环境下都能工作）
-const sources = import.meta.glob('../../content/blog/**/*.{md,mdx}', {
-	query: '?raw',
-	import: 'default',
-});
-
-let readingTime = 1;
-try {
-	const load = sources[`../../content/blog/${post.id}`];
-	if (load) {
-		const source = (await load()) as string;
-		readingTime = readingTimeInMinutes(source.replace(/^---[\s\S]*?---\s*/, ''));
-	}
-} catch {
-	// ignore
-}
+// post.body 是 markdown 原始文本（Content Layer 内建），无需文件系统匹配
+const readingTime = readingTimeInMinutes((post.body ?? '').replace(/^---[\s\S]*?---\s*/, ''));
 ---
 
 <BlogPost {...post.data} headings={headings} readingTime={readingTime}>

@@ -5,12 +5,20 @@
 	--text: #1a1a1a;
 	--muted: #6b6b6b;
 	--border: #e5e5e5;
-	--accent: #a44;
-	--accent-hover: #8a3535;
+	--accent: #b8452f;
+	--accent-hover: #933a24;
 	--code-bg: #f7f7f7;
 	--code-border: #ececec;
 	--card-bg: #fff;
 	--shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.05);
+
+	/* 枫叶装饰色（只用于背景/图标等装饰，文字保持黑白） */
+	--maple: #c44a33;
+	--maple-deep: #9a3421;
+
+	/* 秋日暖色晕染（body 背景最底两层） */
+	--glow: radial-gradient(1100px 650px at 88% -8%, rgba(196, 74, 51, 0.08), transparent 62%),
+		radial-gradient(900px 550px at 0% 108%, rgba(196, 74, 51, 0.06), transparent 58%);
 
 	/* 字体：正文衬线（杂志质感），UI 无衬线 */
 	--font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, "Times New Roman", serif;
@@ -23,12 +31,14 @@ html[data-theme="dark"] {
 	--text: #ececec;
 	--muted: #9a9a9a;
 	--border: #2c2c2c;
-	--accent: #c97c6f;
-	--accent-hover: #d9958a;
+	--accent: #d08a76;
+	--accent-hover: #dc9a8b;
 	--code-bg: #1b1b1b;
 	--code-border: #2c2c2c;
 	--card-bg: #171717;
 	--shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+	--glow: radial-gradient(1100px 650px at 88% -8%, rgba(196, 74, 51, 0.07), transparent 62%),
+		radial-gradient(900px 550px at 0% 108%, rgba(196, 74, 51, 0.05), transparent 58%);
 }
 
 * {
@@ -49,7 +59,15 @@ body {
 	font-size: 18px;
 	line-height: 1.8;
 	color: var(--text);
-	background: var(--bg);
+	background-color: var(--bg);
+	/* 红枫装饰：右上大叶 + 左下小叶 + 秋日暖色晕染（文字/按钮仍是黑白） */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23c44a33' opacity='0.09' d='M62 38 Q50 8 38 38 Q6 36 32 58 Q22 92 50 74 Q78 92 68 58 Q94 36 62 38 Z'/%3E%3Cpath fill='none' stroke='%23c44a33' stroke-width='4' stroke-linecap='round' opacity='0.09' d='M50 74 L50 97'/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23c44a33' opacity='0.06' d='M62 38 Q50 8 38 38 Q6 36 32 58 Q22 92 50 74 Q78 92 68 58 Q94 36 62 38 Z'/%3E%3C/svg%3E"),
+		var(--glow);
+	background-size: 300px 300px, 140px 140px, auto, auto;
+	background-position: calc(100% - 40px) 100px, 22px calc(100% - 60px), 0 0, 0 0;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	transition: background-color 0.2s ease, color 0.2s ease;
